@@ -1,17 +1,10 @@
-import { _splitAnimate } from './_splitAnimate'
-import type { WordStaggerOptions } from './types'
+import { _splitAll } from './_splitAnimate'
+import type { Cleanup, WordStaggerOptions, Target } from './types'
 
 export function wordStagger(
-  selector: string | Element,
+  target: Target,
   options: WordStaggerOptions = {}
-): void {
-  if (typeof window === 'undefined') return
-
+): Cleanup {
   const { stagger = 0.08, x = -40, y = 0, opacity = 0, ...base } = options
-  const el = typeof selector === 'string'
-    ? document.querySelector(selector)
-    : selector
-  if (!el) return
-
-  _splitAnimate(el, 'word', { x, y, opacity }, { ...base, stagger })
+  return _splitAll(target, 'word', { x, y, opacity }, { ...base, stagger })
 }

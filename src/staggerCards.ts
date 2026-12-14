@@ -1,11 +1,13 @@
 import { gsap } from './_gsap'
-import type { StaggerCardsOptions } from './types'
+import { killTween, noop, once, prefersReducedMotion, resolveTargets } from './_util'
+import type { Cleanup, StaggerCardsOptions, Target } from './types'
 
 export function staggerCards(
-  selector: string | Element,
+  target: Target,
   options: StaggerCardsOptions = {}
-): void {
-  if (typeof window === 'undefined') return
+): Cleanup {
+  if (typeof window === 'undefined') return noop
+  if (prefersReducedMotion()) return noop
 
   const {
     stagger = 0.1,
@@ -19,13 +21,10 @@ export function staggerCards(
     triggerStart = 'top 75%',
   } = options
 
-  const els = typeof selector === 'string'
-    ? Array.from(document.querySelectorAll(selector))
-    : [selector]
+  const els = resolveTargets(target)
+  if (!els.length) return noop
 
-  if (!els.length) return
-
-  gsap.from(els, {
+  const tween = gsap.from(els, {
     x,
     y,
     opacity,
@@ -39,4 +38,6 @@ export function staggerCards(
       toggleActions: reverse ? 'play none none reverse' : 'play none none none',
     },
   })
+
+  return once(() => killTween(tween))
 }

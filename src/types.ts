@@ -38,3 +38,9 @@ export interface StaggerCardsOptions extends BaseOptions {
   y?: number
   opacity?: number
 }
+
+/** Call to kill the tweens and ScrollTriggers an animation created and undo any DOM splitting. Safe to call more than once. */
+export type Cleanup = () => void
+
+/** A CSS selector, a single element, a NodeList or an array of elements. */
+export type Target = string | Element | NodeListOf<Element> | Element[]

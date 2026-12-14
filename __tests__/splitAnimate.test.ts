@@ -7,7 +7,7 @@ vi.mock('gsap/ScrollTrigger', () => ({ ScrollTrigger: {} }))
 
 import { _splitAnimate } from '../src/_splitAnimate'
 
-describe('_splitAnimate — char splitting', () => {
+describe('_splitAnimate: char splitting', () => {
   beforeEach(() => {
     document.body.innerHTML = '<h1 id="t">Hi</h1>'
   })
@@ -19,7 +19,7 @@ describe('_splitAnimate — char splitting', () => {
   })
 })
 
-describe('_splitAnimate — word splitting', () => {
+describe('_splitAnimate: word splitting', () => {
   beforeEach(() => {
     document.body.innerHTML = '<h2 id="t">Hello world</h2>'
   })
@@ -31,7 +31,7 @@ describe('_splitAnimate — word splitting', () => {
   })
 })
 
-describe('_splitAnimate — line splitting', () => {
+describe('_splitAnimate: line splitting', () => {
   beforeEach(() => {
     document.body.innerHTML = '<h2 id="t">Line one<br>Line two</h2>'
   })

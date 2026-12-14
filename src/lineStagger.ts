@@ -1,17 +1,10 @@
-import { _splitAnimate } from './_splitAnimate'
-import type { LineStaggerOptions } from './types'
+import { _splitAll } from './_splitAnimate'
+import type { Cleanup, LineStaggerOptions, Target } from './types'
 
 export function lineStagger(
-  selector: string | Element,
+  target: Target,
   options: LineStaggerOptions = {}
-): void {
-  if (typeof window === 'undefined') return
-
+): Cleanup {
   const { stagger = 0.12, y = 30, opacity = 0, ...base } = options
-  const el = typeof selector === 'string'
-    ? document.querySelector(selector)
-    : selector
-  if (!el) return
-
-  _splitAnimate(el, 'line', { y, opacity }, { ...base, stagger })
+  return _splitAll(target, 'line', { y, opacity }, { ...base, stagger })
 }

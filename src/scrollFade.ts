@@ -1,11 +1,13 @@
 import { gsap } from './_gsap'
-import type { ScrollFadeOptions } from './types'
+import { combine, killTween, noop, prefersReducedMotion, resolveTargets } from './_util'
+import type { Cleanup, ScrollFadeOptions, Target } from './types'
 
 export function scrollFade(
-  selector: string | Element,
+  target: Target,
   options: ScrollFadeOptions = {}
-): void {
-  if (typeof window === 'undefined') return
+): Cleanup {
+  if (typeof window === 'undefined') return noop
+  if (prefersReducedMotion()) return noop
 
   const {
     x = 0,
@@ -19,23 +21,21 @@ export function scrollFade(
     triggerStart = 'top 75%',
   } = options
 
-  const el = typeof selector === 'string'
-    ? document.querySelector(selector)
-    : selector
-  if (!el) return
-
-  gsap.from(el, {
-    x,
-    y,
-    opacity,
-    scale,
-    duration,
-    delay,
-    ease,
-    scrollTrigger: {
-      trigger: el,
-      start: triggerStart,
-      toggleActions: reverse ? 'play none none reverse' : 'play none none none',
-    },
-  })
+  return combine(resolveTargets(target).map(el => {
+    const tween = gsap.from(el, {
+      x,
+      y,
+      opacity,
+      scale,
+      duration,
+      delay,
+      ease,
+      scrollTrigger: {
+        trigger: el,
+        start: triggerStart,
+        toggleActions: reverse ? 'play none none reverse' : 'play none none none',
+      },
+    })
+    return () => killTween(tween)
+  }))
 }

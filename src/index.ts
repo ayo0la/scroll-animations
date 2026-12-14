@@ -5,6 +5,8 @@ export type {
   LineStaggerOptions,
   ScrollFadeOptions,
   StaggerCardsOptions,
+  Cleanup,
+  Target,
 } from './types'
 
 export { charStagger } from './charStagger'
